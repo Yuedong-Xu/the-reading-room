@@ -4,6 +4,9 @@ import HomeView from "./views/HomeView";
 import { useState, useEffect } from "react";
 import LibraryView from "./views/LibraryView";
 import GuideView from "./views/GuideView";
+import Header from "./components/Header";
+import Footer from "./components/Footer";
+import SkipLink from "./components/SkipLink";
 
 function getViewFromHash() {
   const hash = window.location.hash;
@@ -35,28 +38,15 @@ function App() {
 
   return (
     <>
-      <nav>
-        <ul>
-          <li>
-            <a href="#home">Home</a>
-          </li>
-          <li>
-            <a href="#discover">Discover</a>
-          </li>
-          <li>
-            <a href="#library">My Library</a>
-          </li>
-          <li>
-            <a href="#guide">Reading Guide</a>
-          </li>
-        </ul>
-      </nav>
-      <main className="main-content">
+      <SkipLink />
+      <Header currentView={currentView} />
+      <main id="main-content" className="main-content" tabIndex={-1}>
         {currentView === "home" && <HomeView />}
         {currentView === "discover" && <DiscoverView />}
         {currentView === "library" && <LibraryView />}
         {currentView === "guide" && <GuideView />}
       </main>
+      <Footer />
     </>
   );
 }
