@@ -2,7 +2,7 @@ import BookCard from "../components/BookCard.jsx";
 import { books } from "../data/books.js";
 import { useState } from "react";
 
-function DiscoverView() {
+function DiscoverView({ savedBooks, onToggleSavedBook }) {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedGenre, setSelectedGenre] = useState("all");
   const normalizedSearch = searchTerm.trim().toLowerCase();
@@ -75,7 +75,13 @@ function DiscoverView() {
           <ul className="book-grid">
             {filteredBooks.map((book) => (
               <li key={book.id}>
-                <BookCard book={book} />
+                <BookCard
+                  book={book}
+                  isSaved={savedBooks.some(
+                    (savedBook) => savedBook.bookId === book.id,
+                  )}
+                  onToggleSavedBook={onToggleSavedBook}
+                />
               </li>
             ))}
           </ul>

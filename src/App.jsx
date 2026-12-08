@@ -26,6 +26,8 @@ function getViewFromHash() {
 
 function App() {
   const [currentView, setcurrentView] = useState(getViewFromHash);
+  const [savedBooks, setSavedBooks] = useState([]);
+  const [readingNotes, setReadingNotes] = useState([]);
   useEffect(() => {
     function handleHashChange() {
       setcurrentView(getViewFromHash());
@@ -36,14 +38,70 @@ function App() {
     };
   }, []);
 
+  function handleToggleSavedBook(bookId) {
+    setSavedBooks((previousBooks) => {
+      const isSaved = previousBooks.some((book) => book.bookId === bookId);
+
+      if (isSaved) {
+        return previousBooks.filter((book) => book.bookId !== bookId);
+      }
+
+      return [
+        ...previousBooks,
+        {
+          bookId: bookId,
+          status: "want-to-read",
+        },
+      ];
+    });
+  }
+  function handleAddNote(title, content) {
+    const newNote = {
+      id: crypto.randomUUID(),
+      title: title,
+      content: content,
+    };
+
+    setReadingNotes((previousNotes) => [...previousNotes, newNote]);
+  }
+  function handleRemoveNote(noteId) {
+    setReadingNotes((previousNotes) =>
+      previousNotes.filter((note) => note.id !== noteId),
+    );
+  }
+  function handleUpdateReadingStatus(bookId, newStatus) {
+    setSavedBooks((previousBooks) =>
+      previousBooks.map((book) => {
+        if (book.bookId === bookId) {
+          return { ...book, status: newStatus };
+        }
+        return book;
+      }),
+    );
+  }
+
   return (
     <>
       <SkipLink />
       <Header currentView={currentView} />
       <main id="main-content" className="main-content" tabIndex={-1}>
         {currentView === "home" && <HomeView />}
-        {currentView === "discover" && <DiscoverView />}
-        {currentView === "library" && <LibraryView />}
+        {currentView === "discover" && (
+          <DiscoverView
+            savedBooks={savedBooks}
+            onToggleSavedBook={handleToggleSavedBook}
+          />
+        )}
+        {currentView === "library" && (
+          <LibraryView
+            savedBooks={savedBooks}
+            onUpdateReadingStatus={handleUpdateReadingStatus}
+            onToggleSavedBook={handleToggleSavedBook}
+            readingNotes={readingNotes}
+            onAddNote={handleAddNote}
+            onRemoveNote={handleRemoveNote}
+          />
+        )}
         {currentView === "guide" && <GuideView />}
       </main>
       <Footer />
