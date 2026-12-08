@@ -37,7 +37,16 @@ function App() {
       window.removeEventListener("hashchange", handleHashChange);
     };
   }, []);
+  useEffect(() => {
+    const pageTitles = {
+      home: "Home",
+      discover: "Discover",
+      library: "My Library",
+      guide: "Reading Guide",
+    };
 
+    document.title = `${pageTitles[currentView]} | The Reading Room`;
+  }, [currentView]);
   function handleToggleSavedBook(bookId) {
     setSavedBooks((previousBooks) => {
       const isSaved = previousBooks.some((book) => book.bookId === bookId);

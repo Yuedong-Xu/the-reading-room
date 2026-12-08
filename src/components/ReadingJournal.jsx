@@ -124,7 +124,7 @@ function ReadingJournal({ readingNotes, onAddNote, onRemoveNote }) {
           </div>
         </form>
       </dialog>
-      <p className="journal-count">
+      <p className="journal-count" role="status">
         {readingNotes.length}{" "}
         {readingNotes.length === 1 ? "reading note" : "reading notes"}
       </p>
