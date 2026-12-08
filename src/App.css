@@ -722,3 +722,92 @@
   color: var(--color-muted);
   font-size: 0.875rem;
 }
+.guide-view {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.reading-plan,
+.reading-faq {
+  padding: 1rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+}
+
+.reading-plan h2,
+.reading-faq h2 {
+  margin-top: 0;
+}
+
+.reading-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.reading-table caption {
+  padding: 0.75rem 0;
+  text-align: left;
+  font-weight: bold;
+}
+
+.reading-table th,
+.reading-table td {
+  padding: 0.75rem;
+  text-align: left;
+  vertical-align: top;
+  border: 1px solid var(--color-border);
+}
+
+.reading-table thead {
+  background-color: var(--color-primary);
+  color: white;
+}
+
+.reading-table tbody tr:nth-child(even) {
+  background-color: var(--color-background);
+}
+.accordion {
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+}
+
+.accordion-item + .accordion-item {
+  border-top: 1px solid var(--color-border);
+}
+
+.accordion-heading {
+  margin: 0;
+}
+
+.accordion-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+
+  width: 100%;
+  padding: 1rem;
+
+  border: none;
+  background-color: var(--color-surface);
+  color: var(--color-primary);
+
+  text-align: left;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.accordion-button:hover,
+.accordion-button[aria-expanded="true"] {
+  background-color: var(--color-background);
+}
+
+.accordion-panel {
+  padding: 0 1rem 1rem;
+}
+
+.accordion-panel p {
+  margin: 0;
+}
