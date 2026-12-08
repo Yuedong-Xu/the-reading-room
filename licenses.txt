@@ -1,0 +1,8 @@
+The Reading Room - Image Licenses
+
+File: public/images/reading-room.jpg
+Photographer: Heriberto Murrieta
+Source: https://unsplash.com/photos/a-cup-of-coffee-and-an-open-book-on-a-table-5v1P8AM1LJc
+License: Unsplash License
+License URL: https://unsplash.com/license
+Permission: Free to use under the Unsplash License.
