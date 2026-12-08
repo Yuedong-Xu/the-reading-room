@@ -1,41 +1,77 @@
 # The Reading Room
 
-The Reading Room is a book discovery and personal reading journal
-application developed for the INFO6150 Web Design and User
-Experience Engineering final project.
+## Overview
 
-## Project Overview
+The Reading Room is a React-based single-page application designed for
+readers who want to discover classic literature, organize their reading
+lists, and record their thoughts through a personal reading journal.
 
-The application is designed to help readers discover books,
-build a personal library, track their reading status, and
-record reading notes.
+This project was developed for INFO6150 Web UI/UX Engineering.
+
+## Pages
+
+- Home: An introduction to the reading platform and featured books.
+- Discover: Browse, search, and filter a collection of classic books.
+- My Library: Save books, manage reading statuses, and write reading notes.
+- Reading Guide: A four-week reading plan and frequently asked questions.
+
+## Features
+
+- Hash-based deeplinking and browser back/forward navigation
+- Shared header and footer
+- Accessible skiplink
+- Responsive hamburger and adaptive navigation menu
+- Sticky header
+- Book search and genre filtering
+- Personal reading list and reading status management
+- Modal dialog using the native HTML dialog element
+- Single-column form with JavaScript validation
+- Reading journal with data collection and display
+- Accessible accordion with three sections
+- Alternating table row colors using CSS
+- Responsive layouts
+- CTA and non-CTA links and buttons
+
+Reading lists and journal entries are stored in React state during the
+current visit and are reset when the page is reloaded.
 
 ## Technologies
 
 - React
 - Vite
 - JavaScript
-- HTML5
-- CSS3
+- Semantic HTML
+- CSS
 
-## Getting Started
+No additional routing, CSS, or UI component libraries are used.
 
-Install the dependencies:
+## Running the Project
 
-    npm install
+Install dependencies:
+
+```bash
+npm install
+```
 
 Start the development server:
 
-    npm run dev
+```bash
+npm run dev
+```
 
-Build the application:
+Check code with ESLint:
 
-    npm run build
+```bash
+npm run lint
+```
 
-Serve the production build:
+Build and serve the production version:
 
-    npx serve dist
+```bash
+npm run build
+npx serve dist
+```
 
-## Development Status
+## Image Credits
 
-This project is currently in development.
+Image sources and licensing information are listed in `licenses.txt`.
