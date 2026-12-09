@@ -75,3 +75,7 @@ npx serve dist
 ## Image Credits
 
 Image sources and licensing information are listed in `licenses.txt`.
+
+## Live Demo
+
+[The Reading Room](https://yuedong-xu.github.io/the-reading-room/)
