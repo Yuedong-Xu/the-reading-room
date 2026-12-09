@@ -59,3 +59,6 @@ a {
   outline: 3px solid var(--color-accent);
   outline-offset: 3px;
 }
+html {
+  scroll-padding-top: 8rem;
+}
